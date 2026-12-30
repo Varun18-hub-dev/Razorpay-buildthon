@@ -1,0 +1,718 @@
+{
+  "source_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "raw_rows": 284807,
+  "exact_duplicates_removed": 1081,
+  "splits": {
+    "train": {
+      "n": 144236,
+      "fraud": 272
+    },
+    "validation": {
+      "n": 47292,
+      "fraud": 87
+    },
+    "test": {
+      "n": 92198,
+      "fraud": 114
+    }
+  },
+  "target_bps": 25,
+  "environment": {
+    "python": "3.12.16",
+    "scikit-learn": "1.7.2",
+    "lightgbm": "4.6.0",
+    "numpy": "2.2.6",
+    "scipy": "1.18.1",
+    "pandas": "2.3.3"
+  },
+  "models": {
+    "Amount only": {
+      "fit_s": null,
+      "test_batch_median_ms": 0.0053,
+      "threshold": 7.628527354154202,
+      "hourly_fixed_threshold": [
+        {
+          "hour_index": 0,
+          "transactions": 7675,
+          "frauds": 8,
+          "reviewed": 20,
+          "caught": 0,
+          "false_alerts": 20,
+          "missed": 8,
+          "cumulative_reviews": 20
+        },
+        {
+          "hour_index": 1,
+          "transactions": 7758,
+          "frauds": 8,
+          "reviewed": 13,
+          "caught": 0,
+          "false_alerts": 13,
+          "missed": 8,
+          "cumulative_reviews": 33
+        },
+        {
+          "hour_index": 2,
+          "transactions": 8508,
+          "frauds": 10,
+          "reviewed": 30,
+          "caught": 0,
+          "false_alerts": 30,
+          "missed": 10,
+          "cumulative_reviews": 63
+        },
+        {
+          "hour_index": 3,
+          "transactions": 8567,
+          "frauds": 12,
+          "reviewed": 22,
+          "caught": 0,
+          "false_alerts": 22,
+          "missed": 12,
+          "cumulative_reviews": 85
+        },
+        {
+          "hour_index": 4,
+          "transactions": 8626,
+          "frauds": 8,
+          "reviewed": 25,
+          "caught": 0,
+          "false_alerts": 25,
+          "missed": 8,
+          "cumulative_reviews": 110
+        },
+        {
+          "hour_index": 5,
+          "transactions": 8256,
+          "frauds": 16,
+          "reviewed": 20,
+          "caught": 0,
+          "false_alerts": 20,
+          "missed": 16,
+          "cumulative_reviews": 130
+        },
+        {
+          "hour_index": 6,
+          "transactions": 8411,
+          "frauds": 18,
+          "reviewed": 16,
+          "caught": 0,
+          "false_alerts": 16,
+          "missed": 18,
+          "cumulative_reviews": 146
+        },
+        {
+          "hour_index": 7,
+          "transactions": 7621,
+          "frauds": 12,
+          "reviewed": 11,
+          "caught": 0,
+          "false_alerts": 11,
+          "missed": 12,
+          "cumulative_reviews": 157
+        },
+        {
+          "hour_index": 8,
+          "transactions": 7759,
+          "frauds": 10,
+          "reviewed": 13,
+          "caught": 0,
+          "false_alerts": 13,
+          "missed": 10,
+          "cumulative_reviews": 170
+        },
+        {
+          "hour_index": 9,
+          "transactions": 7754,
+          "frauds": 2,
+          "reviewed": 7,
+          "caught": 0,
+          "false_alerts": 7,
+          "missed": 2,
+          "cumulative_reviews": 177
+        },
+        {
+          "hour_index": 10,
+          "transactions": 6435,
+          "frauds": 6,
+          "reviewed": 8,
+          "caught": 0,
+          "false_alerts": 8,
+          "missed": 6,
+          "cumulative_reviews": 185
+        },
+        {
+          "hour_index": 11,
+          "transactions": 4828,
+          "frauds": 4,
+          "reviewed": 8,
+          "caught": 0,
+          "false_alerts": 8,
+          "missed": 4,
+          "cumulative_reviews": 193
+        }
+      ],
+      "validation": {
+        "average_precision": 0.0021280121598978613,
+        "roc_auc": 0.45204932752350657,
+        "queues": {
+          "10": {
+            "reviewed": 47,
+            "caught": 0,
+            "false_alerts": 47,
+            "missed": 87,
+            "precision": 0.0,
+            "recall": 0.0,
+            "false_positive_rate": 0.0009956572396991844
+          },
+          "25": {
+            "reviewed": 118,
+            "caught": 1,
+            "false_alerts": 117,
+            "missed": 86,
+            "precision": 0.00847457627118644,
+            "recall": 0.011494252873563218,
+            "false_positive_rate": 0.002478551000953289
+          },
+          "50": {
+            "reviewed": 236,
+            "caught": 1,
+            "false_alerts": 235,
+            "missed": 86,
+            "precision": 0.00423728813559322,
+            "recall": 0.011494252873563218,
+            "false_positive_rate": 0.004978286198495922
+          },
+          "100": {
+            "reviewed": 472,
+            "caught": 1,
+            "false_alerts": 471,
+            "missed": 86,
+            "precision": 0.00211864406779661,
+            "recall": 0.011494252873563218,
+            "false_positive_rate": 0.009977756593581188
+          }
+        },
+        "fixed_threshold": {
+          "reviewed": 118,
+          "caught": 1,
+          "false_alerts": 117,
+          "missed": 86,
+          "precision": 0.00847457627118644,
+          "recall": 0.011494252873563218,
+          "false_positive_rate": 0.002478551000953289
+        }
+      },
+      "test": {
+        "average_precision": 0.0017251489133361306,
+        "roc_auc": 0.4230318980305548,
+        "queues": {
+          "10": {
+            "reviewed": 92,
+            "caught": 0,
+            "false_alerts": 92,
+            "missed": 114,
+            "precision": 0.0,
+            "recall": 0.0,
+            "false_positive_rate": 0.0009990877894096694
+          },
+          "25": {
+            "reviewed": 230,
+            "caught": 0,
+            "false_alerts": 230,
+            "missed": 114,
+            "precision": 0.0,
+            "recall": 0.0,
+            "false_positive_rate": 0.0024977194735241737
+          },
+          "50": {
+            "reviewed": 460,
+            "caught": 1,
+            "false_alerts": 459,
+            "missed": 113,
+            "precision": 0.002173913043478261,
+            "recall": 0.008771929824561403,
+            "false_positive_rate": 0.004984579297163459
+          },
+          "100": {
+            "reviewed": 921,
+            "caught": 3,
+            "false_alerts": 918,
+            "missed": 111,
+            "precision": 0.003257328990228013,
+            "recall": 0.02631578947368421,
+            "false_positive_rate": 0.009969158594326918
+          }
+        },
+        "fixed_threshold": {
+          "reviewed": 193,
+          "caught": 0,
+          "false_alerts": 193,
+          "missed": 114,
+          "precision": 0.0,
+          "recall": 0.0,
+          "false_positive_rate": 0.0020959124277833284
+        }
+      }
+    },
+    "Logistic regression": {
+      "fit_s": 1.4022,
+      "test_batch_median_ms": 41.2504,
+      "threshold": 0.9985446580265329,
+      "hourly_fixed_threshold": [
+        {
+          "hour_index": 0,
+          "transactions": 7675,
+          "frauds": 8,
+          "reviewed": 8,
+          "caught": 4,
+          "false_alerts": 4,
+          "missed": 4,
+          "cumulative_reviews": 8
+        },
+        {
+          "hour_index": 1,
+          "transactions": 7758,
+          "frauds": 8,
+          "reviewed": 12,
+          "caught": 7,
+          "false_alerts": 5,
+          "missed": 1,
+          "cumulative_reviews": 20
+        },
+        {
+          "hour_index": 2,
+          "transactions": 8508,
+          "frauds": 10,
+          "reviewed": 14,
+          "caught": 8,
+          "false_alerts": 6,
+          "missed": 2,
+          "cumulative_reviews": 34
+        },
+        {
+          "hour_index": 3,
+          "transactions": 8567,
+          "frauds": 12,
+          "reviewed": 18,
+          "caught": 7,
+          "false_alerts": 11,
+          "missed": 5,
+          "cumulative_reviews": 52
+        },
+        {
+          "hour_index": 4,
+          "transactions": 8626,
+          "frauds": 8,
+          "reviewed": 15,
+          "caught": 7,
+          "false_alerts": 8,
+          "missed": 1,
+          "cumulative_reviews": 67
+        },
+        {
+          "hour_index": 5,
+          "transactions": 8256,
+          "frauds": 16,
+          "reviewed": 14,
+          "caught": 13,
+          "false_alerts": 1,
+          "missed": 3,
+          "cumulative_reviews": 81
+        },
+        {
+          "hour_index": 6,
+          "transactions": 8411,
+          "frauds": 18,
+          "reviewed": 18,
+          "caught": 14,
+          "false_alerts": 4,
+          "missed": 4,
+          "cumulative_reviews": 99
+        },
+        {
+          "hour_index": 7,
+          "transactions": 7621,
+          "frauds": 12,
+          "reviewed": 11,
+          "caught": 8,
+          "false_alerts": 3,
+          "missed": 4,
+          "cumulative_reviews": 110
+        },
+        {
+          "hour_index": 8,
+          "transactions": 7759,
+          "frauds": 10,
+          "reviewed": 15,
+          "caught": 9,
+          "false_alerts": 6,
+          "missed": 1,
+          "cumulative_reviews": 125
+        },
+        {
+          "hour_index": 9,
+          "transactions": 7754,
+          "frauds": 2,
+          "reviewed": 7,
+          "caught": 1,
+          "false_alerts": 6,
+          "missed": 1,
+          "cumulative_reviews": 132
+        },
+        {
+          "hour_index": 10,
+          "transactions": 6435,
+          "frauds": 6,
+          "reviewed": 9,
+          "caught": 3,
+          "false_alerts": 6,
+          "missed": 3,
+          "cumulative_reviews": 141
+        },
+        {
+          "hour_index": 11,
+          "transactions": 4828,
+          "frauds": 4,
+          "reviewed": 3,
+          "caught": 2,
+          "false_alerts": 1,
+          "missed": 2,
+          "cumulative_reviews": 144
+        }
+      ],
+      "validation": {
+        "average_precision": 0.7707917103269949,
+        "roc_auc": 0.9436960579132105,
+        "queues": {
+          "10": {
+            "reviewed": 47,
+            "caught": 46,
+            "false_alerts": 1,
+            "missed": 41,
+            "precision": 0.9787234042553191,
+            "recall": 0.5287356321839081,
+            "false_positive_rate": 2.1184196589344347e-05
+          },
+          "25": {
+            "reviewed": 118,
+            "caught": 71,
+            "false_alerts": 47,
+            "missed": 16,
+            "precision": 0.6016949152542372,
+            "recall": 0.8160919540229885,
+            "false_positive_rate": 0.0009956572396991844
+          },
+          "50": {
+            "reviewed": 236,
+            "caught": 74,
+            "false_alerts": 162,
+            "missed": 13,
+            "precision": 0.3135593220338983,
+            "recall": 0.8505747126436781,
+            "false_positive_rate": 0.0034318398474737846
+          },
+          "100": {
+            "reviewed": 472,
+            "caught": 74,
+            "false_alerts": 398,
+            "missed": 13,
+            "precision": 0.15677966101694915,
+            "recall": 0.8505747126436781,
+            "false_positive_rate": 0.00843131024255905
+          }
+        },
+        "fixed_threshold": {
+          "reviewed": 118,
+          "caught": 71,
+          "false_alerts": 47,
+          "missed": 16,
+          "precision": 0.6016949152542372,
+          "recall": 0.8160919540229885,
+          "false_positive_rate": 0.0009956572396991844
+        }
+      },
+      "test": {
+        "average_precision": 0.6765822654212434,
+        "roc_auc": 0.9373607773832741,
+        "queues": {
+          "10": {
+            "reviewed": 92,
+            "caught": 69,
+            "false_alerts": 23,
+            "missed": 45,
+            "precision": 0.75,
+            "recall": 0.6052631578947368,
+            "false_positive_rate": 0.00024977194735241736
+          },
+          "25": {
+            "reviewed": 230,
+            "caught": 91,
+            "false_alerts": 139,
+            "missed": 23,
+            "precision": 0.39565217391304347,
+            "recall": 0.7982456140350878,
+            "false_positive_rate": 0.001509491333999392
+          },
+          "50": {
+            "reviewed": 460,
+            "caught": 93,
+            "false_alerts": 367,
+            "missed": 21,
+            "precision": 0.20217391304347826,
+            "recall": 0.8157894736842105,
+            "false_positive_rate": 0.00398549150775379
+          },
+          "100": {
+            "reviewed": 921,
+            "caught": 94,
+            "false_alerts": 827,
+            "missed": 20,
+            "precision": 0.10206297502714441,
+            "recall": 0.8245614035087719,
+            "false_positive_rate": 0.008980930454802137
+          }
+        },
+        "fixed_threshold": {
+          "reviewed": 144,
+          "caught": 83,
+          "false_alerts": 61,
+          "missed": 31,
+          "precision": 0.5763888888888888,
+          "recall": 0.7280701754385965,
+          "false_positive_rate": 0.0006624386429781504
+        }
+      }
+    },
+    "LightGBM": {
+      "fit_s": 3.8381,
+      "test_batch_median_ms": 541.1091,
+      "threshold": 0.3836554177596209,
+      "hourly_fixed_threshold": [
+        {
+          "hour_index": 0,
+          "transactions": 7675,
+          "frauds": 8,
+          "reviewed": 13,
+          "caught": 5,
+          "false_alerts": 8,
+          "missed": 3,
+          "cumulative_reviews": 13
+        },
+        {
+          "hour_index": 1,
+          "transactions": 7758,
+          "frauds": 8,
+          "reviewed": 16,
+          "caught": 7,
+          "false_alerts": 9,
+          "missed": 1,
+          "cumulative_reviews": 29
+        },
+        {
+          "hour_index": 2,
+          "transactions": 8508,
+          "frauds": 10,
+          "reviewed": 13,
+          "caught": 8,
+          "false_alerts": 5,
+          "missed": 2,
+          "cumulative_reviews": 42
+        },
+        {
+          "hour_index": 3,
+          "transactions": 8567,
+          "frauds": 12,
+          "reviewed": 17,
+          "caught": 8,
+          "false_alerts": 9,
+          "missed": 4,
+          "cumulative_reviews": 59
+        },
+        {
+          "hour_index": 4,
+          "transactions": 8626,
+          "frauds": 8,
+          "reviewed": 12,
+          "caught": 7,
+          "false_alerts": 5,
+          "missed": 1,
+          "cumulative_reviews": 71
+        },
+        {
+          "hour_index": 5,
+          "transactions": 8256,
+          "frauds": 16,
+          "reviewed": 18,
+          "caught": 14,
+          "false_alerts": 4,
+          "missed": 2,
+          "cumulative_reviews": 89
+        },
+        {
+          "hour_index": 6,
+          "transactions": 8411,
+          "frauds": 18,
+          "reviewed": 21,
+          "caught": 15,
+          "false_alerts": 6,
+          "missed": 3,
+          "cumulative_reviews": 110
+        },
+        {
+          "hour_index": 7,
+          "transactions": 7621,
+          "frauds": 12,
+          "reviewed": 13,
+          "caught": 8,
+          "false_alerts": 5,
+          "missed": 4,
+          "cumulative_reviews": 123
+        },
+        {
+          "hour_index": 8,
+          "transactions": 7759,
+          "frauds": 10,
+          "reviewed": 12,
+          "caught": 9,
+          "false_alerts": 3,
+          "missed": 1,
+          "cumulative_reviews": 135
+        },
+        {
+          "hour_index": 9,
+          "transactions": 7754,
+          "frauds": 2,
+          "reviewed": 12,
+          "caught": 1,
+          "false_alerts": 11,
+          "missed": 1,
+          "cumulative_reviews": 147
+        },
+        {
+          "hour_index": 10,
+          "transactions": 6435,
+          "frauds": 6,
+          "reviewed": 7,
+          "caught": 2,
+          "false_alerts": 5,
+          "missed": 4,
+          "cumulative_reviews": 154
+        },
+        {
+          "hour_index": 11,
+          "transactions": 4828,
+          "frauds": 4,
+          "reviewed": 4,
+          "caught": 3,
+          "false_alerts": 1,
+          "missed": 1,
+          "cumulative_reviews": 158
+        }
+      ],
+      "validation": {
+        "average_precision": 0.7195181749918762,
+        "roc_auc": 0.9773394840552396,
+        "queues": {
+          "10": {
+            "reviewed": 47,
+            "caught": 41,
+            "false_alerts": 6,
+            "missed": 46,
+            "precision": 0.8723404255319149,
+            "recall": 0.47126436781609193,
+            "false_positive_rate": 0.0001271051795360661
+          },
+          "25": {
+            "reviewed": 118,
+            "caught": 70,
+            "false_alerts": 48,
+            "missed": 17,
+            "precision": 0.5932203389830508,
+            "recall": 0.8045977011494253,
+            "false_positive_rate": 0.0010168414362885288
+          },
+          "50": {
+            "reviewed": 236,
+            "caught": 73,
+            "false_alerts": 163,
+            "missed": 14,
+            "precision": 0.3093220338983051,
+            "recall": 0.8390804597701149,
+            "false_positive_rate": 0.003453024044063129
+          },
+          "100": {
+            "reviewed": 472,
+            "caught": 75,
+            "false_alerts": 397,
+            "missed": 12,
+            "precision": 0.15889830508474576,
+            "recall": 0.8620689655172413,
+            "false_positive_rate": 0.008410126045969706
+          }
+        },
+        "fixed_threshold": {
+          "reviewed": 118,
+          "caught": 70,
+          "false_alerts": 48,
+          "missed": 17,
+          "precision": 0.5932203389830508,
+          "recall": 0.8045977011494253,
+          "false_positive_rate": 0.0010168414362885288
+        }
+      },
+      "test": {
+        "average_precision": 0.7027943162122393,
+        "roc_auc": 0.9655182301133138,
+        "queues": {
+          "10": {
+            "reviewed": 92,
+            "caught": 73,
+            "false_alerts": 19,
+            "missed": 41,
+            "precision": 0.7934782608695652,
+            "recall": 0.6403508771929824,
+            "false_positive_rate": 0.0002063333478128665
+          },
+          "25": {
+            "reviewed": 230,
+            "caught": 87,
+            "false_alerts": 143,
+            "missed": 27,
+            "precision": 0.3782608695652174,
+            "recall": 0.7631578947368421,
+            "false_positive_rate": 0.0015529299335389427
+          },
+          "50": {
+            "reviewed": 460,
+            "caught": 90,
+            "false_alerts": 370,
+            "missed": 24,
+            "precision": 0.1956521739130435,
+            "recall": 0.7894736842105263,
+            "false_positive_rate": 0.0040180704574084534
+          },
+          "100": {
+            "reviewed": 921,
+            "caught": 90,
+            "false_alerts": 831,
+            "missed": 24,
+            "precision": 0.09771986970684039,
+            "recall": 0.7894736842105263,
+            "false_positive_rate": 0.009024369054341688
+          }
+        },
+        "fixed_threshold": {
+          "reviewed": 158,
+          "caught": 87,
+          "false_alerts": 71,
+          "missed": 27,
+          "precision": 0.5506329113924051,
+          "recall": 0.7631578947368421,
+          "false_positive_rate": 0.0007710351418270275
+        }
+      }
+    }
+  },
+  "selected_on_validation_ap": "Logistic regression"
+}
