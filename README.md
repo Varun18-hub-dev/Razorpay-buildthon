@@ -1,88 +1,49 @@
-# AI-Powered Payment Circuit Breaker & Dynamic Gateway Router
+# CircuitGuard AI
 
-A Python Flask payment orchestration backend with SQLite storage, mock gateways (`Razorpay` primary, `Juspay` backup), chaos engineering simulation, and an **Asynchronous AI Watchdog** powered by the **Google GenAI SDK (`google-genai`)** with a **Half-Open recovery mechanism**.
+Two payment engineering problems in one Flask application. The gateway simulator handles an outage during checkout. The fraud review dashboard compares how much confirmed fraud a team can find with limited review capacity. A failed gateway request is never treated as a fraud label.
 
----
+## How much fraud can 230 reviews find?
 
-## Features
+On a chronological test window of **92,198 transactions with 114 frauds**, logistic regression found **91 frauds with 139 false alerts** by ranking the top 0.25% for review. LightGBM ranked better across all cutoffs and found more fraud at a tighter 92-review budget.
 
-1. **SQLite Database Storage**: Automatically logs all payment attempts, status codes, latencies, and timestamps into `payment.db`.
-2. **Lightning-Fast Non-Blocking `/checkout`**: Does **not** block on Gemini API calls during client checkouts. Returns payment execution results instantly (~100-300ms).
-3. **Mock Gateways**:
-   - `process_primary` (Razorpay): Normal mode $\rightarrow$ `200 OK`, `100-300ms` latency. Crash mode $\rightarrow$ `503 Error`, `>2000ms` latency.
-   - `process_secondary` (Juspay): Backup gateway $\rightarrow$ `200 OK`, `100-300ms` latency.
-4. **Chaos Endpoint**: `/simulate-crash` toggles `process_primary` failure state.
-5. **Background AI Watchdog Thread (google-genai SDK)**: Runs every 10 seconds in a background thread. Evaluates recent transaction logs, manages circuit state, and calls tools to switch active gateways.
-6. **Half-Open Recovery Mechanism**:
-   - **CLOSED**: Default state (routing traffic to `Razorpay`).
-   - **OPEN**: Primary gateway fails $\rightarrow$ switches `ACTIVE_GATEWAY` to `Juspay` and starts a 30-second cooling timer.
-   - **HALF_OPEN**: After 30 seconds, sends 1 probe request to test `Razorpay`.
-     - Monitors for **3 consecutive successful probe tests** before permanently switching `ACTIVE_GATEWAY` back to `Razorpay` (transition back to `CLOSED`).
-     - If any probe test fails, resets the 30-second timer and reverts to `OPEN`.
-7. **Interactive Visual Dashboard (`GET /`)**: Dark-mode web interface to visualize real-time state, execute checkouts, toggle chaos mode, and view live watchdog logs.
+| Strategy | Average precision | ROC AUC | Caught / 230 reviews | Precision | Recall | Missed |
+|---|---:|---:|---:|---:|---:|---:|
+| Highest amount first | 0.0017 | 0.4230 | 0 | 0.0% | 0.0% | 114 |
+| Logistic regression | 0.6766 | 0.9374 | 91 | 39.6% | 79.8% | 23 |
+| LightGBM | 0.7028 | 0.9655 | 87 | 37.8% | 76.3% | 27 |
 
----
+The review budget is a batch constraint. A fixed score cutoff selected on the earlier validation window produced different workloads. Logistic regression flagged 144 transactions and caught 83 frauds. LightGBM flagged 158 and caught 87.
 
-## Setup & Running Instructions
+[Experiment, trade-offs and limits](risk/README.md) · [Recorded aggregate results](risk/results.json) · [SQL review audit](risk/hourly.sql)
 
-### 1. Set Up Environment & Install Dependencies
+## Run the demo
 
-```powershell
-# Navigate to project directory
-cd "c:\Users\Varun S\OneDrive\Documents\new project"
+Use Python 3.12 in a virtual environment. No credentials are required. The dashboard reads checked-in aggregate metrics, so the dataset and ML packages are optional for viewing.
 
-# Install required Python packages
-pip install -r requirements.txt
-```
-
-### 2. Set Up Gemini API Key (Optional but Recommended)
-
-Copy `.env.example` to `.env` and set your API key:
-
-```powershell
-# Copy template
-copy .env.example .env
-```
-
-Edit `.env`:
-```env
-GEMINI_API_KEY=your_actual_gemini_api_key
-```
-
-*(Note: If no API key is set, the Watchdog thread uses a built-in deterministic Circuit Breaker rule engine so the server runs smoothly in all environments).*
-
----
-
-## Execution Command
-
-Run the Flask application:
-
-```powershell
+```bash
+python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open your browser to [http://127.0.0.1:5000](http://127.0.0.1:5000) to view the live interactive monitoring dashboard!
+- Open [the simulator](http://127.0.0.1:5000/) to send mock checkouts and trigger a primary outage.
+- Open [the fraud benchmark](http://127.0.0.1:5000/risk) to compare four review budgets and a fixed score cutoff. Changing the policy affects only the report.
 
----
+## How gateway recovery works
 
-## API Endpoints & Curl Examples
+1. Checkout uses the active mock gateway and logs the response to SQLite. It runs independently of model calls. Healthy gateways simulate 100–300 ms latency. A primary outage simulates a 503 after roughly 2–2.5 seconds.
+2. The background watchdog checks recent transactions and the failure toggle. It can switch from the simulated Razorpay primary to the simulated Juspay backup. A request can still fail before that switch.
+3. The circuit stays open for at least 30 seconds before probing. Three consecutive successful primary probes under one second restore primary routing. A failed probe restarts the cooldown. The simulated outage is set to expire after 25 seconds and recovery is checked on primary access.
 
-### 1. Process a Checkout (Instant execution)
-```powershell
-curl -X POST http://127.0.0.1:5000/checkout
+Use POST on `/checkout` and `/simulate-crash`. Use GET on `/status` and `/transactions`. The watchdog optionally requests analysis from Groq or xAI, with a local rule fallback. The diagnostics chat at POST `/chat` can also use Gemini. Optional environment variables are `GROQ_API_KEY`, `GROK_API_KEY` and `GEMINI_API_KEY`. Configured providers may receive recent simulator logs. Fraud benchmark rows stay local.
+
+This is a single-process development simulator with unauthenticated controls. Run it on a trusted local network. It makes no real payments and the historical fraud scores never authorize or decline a checkout.
+
+## Reproduce and test
+
+```bash
+python -m pip install -r risk/requirements.txt pytest
+python -m pytest -q
+python -m risk.benchmark
 ```
 
-### 2. Toggle Chaos Crash State
-```powershell
-curl -X POST http://127.0.0.1:5000/simulate-crash
-```
-
-### 3. Check System Status & Circuit State
-```powershell
-curl http://127.0.0.1:5000/status
-```
-
-### 4. Fetch Recent Transaction History
-```powershell
-curl http://127.0.0.1:5000/transactions
-```
+The benchmark downloads a checksum-verified dataset and writes fresh results to `.risk-data/results.json`. Tests use fixtures and the recorded report. No training, API keys or network access are needed for tests after installation.

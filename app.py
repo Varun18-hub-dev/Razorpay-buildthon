@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 import time
 import json
 import random
@@ -7,7 +8,7 @@ import threading
 import urllib.request
 import urllib.error
 from datetime import datetime
-from flask import Flask, jsonify, render_template_string, request
+from flask import Flask, jsonify, render_template, render_template_string, request
 try:
     from dotenv import load_dotenv
     load_dotenv()
@@ -391,7 +392,7 @@ def watchdog_loop():
 
             elif curr_state == "OPEN":
                 elapsed = time.time() - last_fail_time
-                if elapsed >= 30.0 or target_state == "HALF_OPEN":
+                if elapsed >= 30.0:
                     with STATE_LOCK:
                         CIRCUIT_STATE = "HALF_OPEN"
                         SUCCESSFUL_TEST_COUNT = 0
@@ -635,6 +636,22 @@ Merchant Question:
     # 4. Fallback diagnostics logic if no API keys are configured
     fallback_reply = generate_smart_fallback_reply(user_message, recent_logs, curr_state, curr_gateway, is_crashing)
     return jsonify({"reply": fallback_reply})
+
+
+@app.get('/risk')
+def risk_report():
+    """Render aggregate historical metrics independently of live simulation state."""
+    report = json.loads(Path(__file__).with_name('risk').joinpath('results.json').read_text())
+    policy = request.args.get("policy", str(report["target_bps"]))
+    options = {"10": "0.10%", "25": "0.25%", "50": "0.50%", "100": "1.00%", "fixed": "Fixed cutoff"}
+    if policy not in options:
+        return jsonify(error="Unknown review policy"), 400
+    rows = []
+    for name, model in report["models"].items():
+        test = model["test"]
+        metrics = test["fixed_threshold"] if policy == "fixed" else test["queues"][policy]
+        rows.append(dict(name=name, ap=test["average_precision"], **metrics))
+    return render_template("risk.html", report=report, rows=rows, policy=policy, options=options)
 
 
 @app.route('/')
@@ -1088,7 +1105,7 @@ def index():
                     <div class="logo-icon">⚡</div>
                     <div>
                         <h1>CircuitGuard AI</h1>
-                        <p>Dynamic Payment Gateway Routing & Intelligent Watchdog</p>
+                        <p>Payment gateway simulator &nbsp; · &nbsp; <a style="color:#80baff" href="/risk">Fraud benchmark ↗</a></p>
                     </div>
                 </div>
                 <div class="status-pill">
@@ -1350,11 +1367,10 @@ def index():
 # ==============================================================================
 # APP INITIALIZATION & THREAD STARTUP
 # ==============================================================================
-init_db()
-
-# Start background AI Watchdog thread
-watchdog_thread = threading.Thread(target=watchdog_loop, daemon=True)
-watchdog_thread.start()
+# Avoid network calls and database writes when running the test suite.
+if os.environ.get("CIRCUITGUARD_TESTING") != "1":
+    init_db()
+    threading.Thread(target=watchdog_loop, daemon=True).start()
 
 import sys
 if hasattr(sys.stdout, 'reconfigure'):

@@ -25,3 +25,9 @@ scratch/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Keep transaction data and local benchmark files out of Git
+*.csv
+.risk-data/
+.pytest_cache/
+.ruff_cache/

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fraud review benchmark · CircuitGuard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b111d;color:#f1f5fa;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(100% - 36px,1040px);margin:36px auto}
+header,.tabs,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #2c3a50;padding-bottom:20px;font-weight:600}
+a{color:#91c6ff;text-decoration:none}a:hover{text-decoration:underline}
+header span,small,footer,p{color:#acbdd2}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.15;margin:34px 0 8px;letter-spacing:-1px}
+p{margin:6px 0 18px;max-width:84ch}
+h2{font-size:19px;margin:0}
+section{background:#121e30;border:1px solid #283b55;border-radius:16px;padding:24px;margin:24px 0}
+.tabs{justify-content:flex-start;gap:6px}
+.tabs a{font-weight:600;border-radius:7px;padding:7px 13px;color:#c7d6e8;background:#20314a;font-size:14px}
+.tabs [aria-current]{background:#99f4d2;color:#0a2c26}
+.chart{display:grid;gap:19px;margin-top:23px}
+.track{border-radius:3px;background:#293a51;height:12px;overflow:hidden;margin-top:6px}
+.bar{background:#77b5ff;height:100%}
+.best .bar{background:#66dfb3}
+.best strong{color:#83ebc7}
+table{width:100%;text-align:right;border-collapse:collapse;white-space:nowrap}
+td,th{padding:14px 10px;border-bottom:1px solid #2a3b54}
+th{font-size:13px;color:#a9bed8;font-weight:500}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+.scroll{overflow-x:auto}
+footer{font-size:14px;margin:25px 0}
+@media(max-width:600px){section{padding:16px}.line{gap:4px}.tabs a{padding:8px 9px}body{font-size:14px}}
+</style>
+</head>
+<body>
+{% set test = report.splits.test %}
+<main>
+<header><a href="/">← CircuitGuard AI</a><span>Historical replay &nbsp; / &nbsp; ULB + Worldline</span></header>
+<h1>Which transactions should we review?</h1>
+<p>Compare three ways to rank {{ "{:,}".format(test.n) }} card transactions. The final time window contains {{ test.fraud }} confirmed frauds. Choose how much of the batch a team can review.</p>
+<section>
+<div class="line">
+<h2>Review capacity</h2>
+<nav class="tabs" aria-label="Review policy">
+{% for key, label in options.items() %}
+<a href="?policy={{ key }}" {% if policy == key %}aria-current="page"{% endif %}>{{ label }}</a>
+{% endfor %}
+</nav>
+</div>
+{% if policy == "fixed" %}
+<p>Each model uses its own cutoff learned on the earlier validation window at 0.25% capacity. Queue sizes can change.</p>
+{% else %}
+<p>Each strategy sends its {{ rows[0].reviewed }} highest-ranked transactions for review.</p>
+{% endif %}
+<div class="chart">
+{% for r in rows %}
+<div class="{% if r.name == report.selected_on_validation_ap %}best{% endif %}">
+<div class="line"><strong>{{ r.name }}</strong><span>{{ r.caught }} of {{ test.fraud }} frauds found</span></div>
+<div class="track"><div class="bar" style="width:{{ 100 * r.recall }}%"></div></div>
+</div>
+{% endfor %}
+</div>
+</section>
+<h2>Review outcomes</h2>
+<div class="scroll" tabindex="0">
+<table>
+<thead><tr><th>Strategy</th><th>Reviews</th><th>False alerts</th><th>Missed frauds</th><th>Precision</th><th>Recall</th><th>Avg. precision</th></tr></thead>
+<tbody>
+{% for r in rows %}
+<tr><td>{{ r.name }}</td><td>{{ r.reviewed }}</td><td>{{ r.false_alerts }}</td><td>{{ r.missed }}</td>
+<td>{{ "%.1f%%"|format(100 * r.precision) if r.precision is not none else "—" }}</td>
+<td>{{ "%.1f%%"|format(100 * r.recall) }}</td><td>{{ "%.4f"|format(r.ap) }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+<footer>
+<p>Green marks {{ report.selected_on_validation_ap }}, selected by average precision on validation data. Average precision summarizes the entire ranking and stays constant as review capacity changes.</p>
+<p>Scores come from a two-day public dataset. This replay never processes a checkout or sends data to a payment provider. <a href="https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud">Dataset ↗</a></p>
+</footer>
+</main></body></html>
